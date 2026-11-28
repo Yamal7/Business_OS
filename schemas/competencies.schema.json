@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Business OS competency registry v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "registry_version", "competencies"],
+  "properties": {
+    "$schema": { "const": "../schemas/competencies.schema.json" },
+    "registry_version": { "const": 1 },
+    "competencies": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/competency" }
+    }
+  },
+  "$defs": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+    },
+    "artifactList": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/slug" }
+    },
+    "competency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "version", "phase", "status", "modes", "actions", "inputs", "outputs"],
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" },
+        "version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)[.](0|[1-9][0-9]*)[.](0|[1-9][0-9]*)$"
+        },
+        "phase": { "enum": ["validate", "build", "launch", "operate"] },
+        "status": { "enum": ["planned", "candidate", "active", "retired"] },
+        "modes": { "const": ["simulate"] },
+        "actions": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "enum": ["workspace.read", "workspace.write", "integration.simulate"] }
+        },
+        "inputs": { "$ref": "#/$defs/artifactList" },
+        "outputs": { "$ref": "#/$defs/artifactList" }
+      }
+    }
+  }
+}
