@@ -1,0 +1,46 @@
+{
+  "$schema": "../schemas/competencies.schema.json",
+  "registry_version": 1,
+  "competencies": [
+    {
+      "id": "market-validation",
+      "version": "0.1.0",
+      "phase": "validate",
+      "status": "planned",
+      "modes": ["simulate"],
+      "actions": ["workspace.read", "workspace.write"],
+      "inputs": ["idea"],
+      "outputs": ["validation-report"]
+    },
+    {
+      "id": "product-building",
+      "version": "0.1.0",
+      "phase": "build",
+      "status": "planned",
+      "modes": ["simulate"],
+      "actions": ["workspace.read", "workspace.write"],
+      "inputs": ["validation-report"],
+      "outputs": ["product-package", "offer", "quality-report"]
+    },
+    {
+      "id": "channel-launch",
+      "version": "0.1.0",
+      "phase": "launch",
+      "status": "planned",
+      "modes": ["simulate"],
+      "actions": ["workspace.read", "workspace.write", "integration.simulate"],
+      "inputs": ["product-package", "offer", "quality-report"],
+      "outputs": ["channel-readiness"]
+    },
+    {
+      "id": "order-operations",
+      "version": "0.1.0",
+      "phase": "operate",
+      "status": "planned",
+      "modes": ["simulate"],
+      "actions": ["workspace.read", "workspace.write", "integration.simulate"],
+      "inputs": ["channel-readiness", "product-package"],
+      "outputs": ["transaction-record", "fulfillment-record", "operating-metric", "next-task"]
+    }
+  ]
+}
