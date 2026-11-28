@@ -20,3 +20,5 @@ Pierwszy działający scenariusz ma przejść od pomysłu do symulowanej sprzeda
 | [AGENTS.md](AGENTS.md) | Zasady pracy agentów w repozytorium |
 
 Publiczny GitHub przechowuje wiedzę wielokrotnego użytku, szablony i syntetyczne przykłady. Dane biznesów, logi wykonania i klucze pozostają w prywatnym środowisku operatora.
+
+**Zatwierdzony stack:** TypeScript, Next.js, Temporal, Supabase/PostgreSQL, GitHub Actions, Vercel, Docker/sandbox, n8n, Playwright, Linear, Sentry, Langfuse, API/MCP i wymienni dostawcy AI. Podział odpowiedzialności i kolejność wdrożenia opisuje [architektura](docs/architektura.md).
