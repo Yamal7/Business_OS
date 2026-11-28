@@ -15,7 +15,7 @@ Kontrakt v1 dla przyszłej implementacji. Tryb `simulate` jest domyślny i nale�
 | `budget_profile` | Opcjonalny identyfikator profilu operatora. Symulacja korzysta domyślnie z limitów poniżej. Produkcja wymaga aktywnego profilu ze skonfigurowaną walutą i limitami |
 | `idempotency_key` | Przyjmuje go wykonawca od interfejsu, który zachowuje stabilny klucz dla powtórzeń tej samej prośby. Zakres klucza to uwierzytelnione konto operatora. Nowe świadome uruchomienie dostaje nowy klucz |
 
-Opcje interfejsu poleceń to `--mode` i `--budget-profile`. Błąd wejścia, nieznany profil, brak autoryzacji lub niedostępny tryb kończą żądanie przed zapisem nowego biznesu. Pierwsze przyjęcie atomowo zapisuje biznes i uruchomienie. Odpowiedź zawiera `business_id`, `run_id`, `mode`, `status` i bieżącą `phase`. Powtórzenie klucza z tym samym znormalizowanym wejściem zwraca istniejący przebieg. Ten sam klucz z innym wejściem zwraca `idempotency_conflict`.
+Opcje interfejsu poleceń to `--mode` i `--budget-profile`. Błąd wejścia, nieznany profil, brak autoryzacji lub niedostępny tryb kończą żądanie przed zapisem nowego biznesu. Pierwsze przyjęcie atomowo zapisuje biznes, uruchomienie i outbox w PostgreSQL; dispatcher uruchamia workflow Temporal ze stabilnym identyfikatorem. Odpowiedź zawiera `business_id`, `run_id`, `mode`, `status` i bieżącą `phase`. Powtórzenie klucza z tym samym znormalizowanym wejściem zwraca istniejący przebieg. Ten sam klucz z innym wejściem zwraca `idempotency_conflict`.
 
 Właściciel może odczytać bieżący etap, artefakty, wydatki i przeszkody, a następnie wznowić lub anulować uruchomienie. Interfejs dostępu do tych operacji należy do implementacji. Wznowienie używa tych samych identyfikatorów i budżetu. Anulowanie blokuje nowe akcje i rozlicza rozpoczęte.
 
@@ -56,9 +56,9 @@ Przed akcją wykonawca w jednej transakcji sprawdza sumę rozliczeń i rezerwacj
 
 ## Trwały stan
 
-W prywatnej bazie SQLite wykonawca zapisuje biznes i uruchomienie, odcisk wejścia, wersję kontraktu, rewizję rejestru, wersje kompetencji, fazę i status, kroki i ich próby, zgody, rezerwacje, rozliczenia, audyt, wynik oraz identyfikatory dalszych zadań. Artefakty mają referencje i sumy kontrolne. Budżet i decyzja polityki są związane z próbą, a zdarzenia zewnętrzne deduplikowane po identyfikatorze źródła.
+W prywatnej bazie PostgreSQL wykonawca zapisuje biznes i uruchomienie, odcisk wejścia, wersję kontraktu, rewizję rejestru, wersje kompetencji, fazę i status, kroki i ich próby, zgody, rezerwacje, rozliczenia, audyt, wynik oraz identyfikatory dalszych zadań. Artefakty mają referencje i sumy kontrolne. Budżet i decyzja polityki są związane z próbą, a zdarzenia zewnętrzne deduplikowane po identyfikatorze źródła.
 
-Przed skutkiem ubocznym wykonawca atomowo zapisuje intencję z kluczem akcji ważnym przez ponowienia i rezerwacją. Wysyła klucz do adaptera. Po uzyskaniu potwierdzenia zapisuje wynik, rozliczenie i punkt wznowienia w transakcji stanu. Po restarcie kroki potwierdzone są pomijane. Intencję bez wyniku uzgadnia się po kluczu akcji. Jeżeli adapter nie potwierdza rezultatu i nie gwarantuje idempotencji, krok pozostaje wstrzymany do uzgodnienia.
+Przed skutkiem ubocznym wykonawca atomowo zapisuje intencję z kluczem akcji ważnym przez ponowienia i rezerwacją. Wysyła klucz do adaptera. Po uzyskaniu potwierdzenia zapisuje wynik, rozliczenie i punkt wznowienia w transakcji stanu. Temporal odtwarza stan wykonania z historii; potwierdzone skutki uboczne są deduplikowane na podstawie księgi akcji w PostgreSQL. Intencję bez wyniku uzgadnia się po kluczu akcji. Jeżeli adapter nie potwierdza rezultatu i nie gwarantuje idempotencji, krok pozostaje wstrzymany do uzgodnienia.
 
 ## Obsługa wyjątków
 
