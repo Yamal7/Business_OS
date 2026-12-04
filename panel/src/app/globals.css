@@ -1,0 +1,113 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+/*
+ * Linear 2026 tokens — Yamal7/hvac-baza-wiedzy DESIGN.md (Variant A).
+ * Semantic status tones are thin extensions required for CRM states;
+ * core surfaces/typography/accent stay on DESIGN.md only.
+ */
+:root {
+  --bg: #0a0b0c;
+  --bg-sidebar: #08090a;
+  --bg-elevated: #111213;
+  --fg: #f4f5f6;
+  --fg-muted: #8b9098;
+  --accent: #5e6ad2;
+  --border: rgba(255, 255, 255, 0.05);
+  --radius: 6px;
+
+  --fg-subtle: color-mix(in srgb, var(--fg-muted) 70%, transparent);
+  --accent-muted: color-mix(in srgb, var(--accent) 18%, transparent);
+  --success: #3d9a6a;
+  --warning: #c9a227;
+  --danger: #d45b55;
+  --on-accent: #ffffff;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  --control-h: 32px;
+  --row-h: 36px;
+  --sidebar-w: 232px;
+  --topbar-h: 44px;
+
+  --font-sans: "Inter Variable", Inter, system-ui, sans-serif;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --dur: 160ms;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-sidebar: var(--bg-sidebar);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-accent: var(--accent);
+  --color-accent-muted: var(--accent-muted);
+  --color-border: var(--border);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-on-accent: var(--on-accent);
+  --font-sans: var(--font-sans);
+  --radius-token: var(--radius);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-sidebar);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.ell {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
