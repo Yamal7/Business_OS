@@ -1,0 +1,20 @@
+{
+  "registry_version": 1,
+  "skills": [
+    {
+      "id": "web-anti-slop",
+      "status": "candidate",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/example/better-ai-websites",
+        "ref": "v1.0.0",
+        "path": "skills/web-design"
+      },
+      "integrity": {
+        "checksum": "sha256:placeholder"
+      },
+      "permissions": ["workspace.read", "workspace.write"],
+      "evaluation": "evaluations/visual-quality"
+    }
+  ]
+}
