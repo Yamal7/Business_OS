@@ -1,0 +1,7 @@
+# Dependencies / build artifacts for the Next.js owner panel
+panel/node_modules/
+panel/.next/
+panel/out/
+panel/coverage/
+*.log
+.DS_Store

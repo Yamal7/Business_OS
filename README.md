@@ -22,3 +22,5 @@ Pierwszy działający scenariusz ma przejść od pomysłu do symulowanej sprzeda
 Publiczny GitHub przechowuje wiedzę wielokrotnego użytku, szablony i syntetyczne przykłady. Dane biznesów, logi wykonania i klucze pozostają w prywatnym środowisku operatora.
 
 **Zatwierdzony stack:** TypeScript, Next.js, Temporal, Supabase/PostgreSQL, GitHub Actions, Vercel, Docker/sandbox, n8n, Playwright, Linear, Sentry, Langfuse, API/MCP i wymienni dostawcy AI. Podział odpowiedzialności i kolejność wdrożenia opisuje [architektura](docs/architektura.md).
+
+**Panel właściciela (UI):** katalog [`panel/`](panel/) — Next.js, motyw Linear 2026 z `hvac-baza-wiedzy`, ekrany CRM/ERP na danych syntetycznych. Uruchomienie: `cd panel && pnpm install && pnpm dev`.
